@@ -1,7 +1,15 @@
-![Xubuntu Logo](https://github.com/CloudyPadmal/pslab-python/blob/reformat-code/docs/images/wiki_images/xubuntu_logo_.png)
+![Xubuntu Logo](https://github.com/CloudyPadmal/pslab-python/blob/reformat-code/docs/images/wiki_images/xubuntu_logo.png)
 
 ## :books: PSLab Python library in Xubuntu
-**pslab-python** library can be installed in a [**Xubuntu**](https://xubuntu.org/) PC. This installation process mentioned here was tested on a computer running Xubuntu 16.04 operating system. Before we can install the library, we need root permission throughout the installation and a few dependencies libraries pre-installed.
+**pslab-python** library can be installed in a [**Xubuntu**](https://xubuntu.org/) PC. This installation process mentioned here was tested on a computer running Xubuntu 16.04 operating system. Before we can install the library, we need root permission throughout the installation and a few dependencies libraries pre-installed. Once all the libraries are set, we can install and use `pslab-python` library.
+
+### :scroll: Table of Content
+[:blue_book: Dependencies and Pre-setup](#blue_book-dependencies-and-pre-setup)
+[](#book-install-and-configure-python-3)
+[](#-check-for-installed-python-versions)
+[]()
+[]()
+[]()
 
 ### :blue_book: Dependencies and Pre-setup
 This library is based on newer Python versions. It might or might not work with Python 2 versions. The library interacts with a Pocket Science Lab device over a USB port. It does a lot of scientific calculations to get the results out. These features require following libraries and systems pre-installed and configured to function properly.
