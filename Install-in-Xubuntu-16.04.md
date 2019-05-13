@@ -3,13 +3,25 @@
 ## :books: PSLab Python library in Xubuntu
 **pslab-python** library can be installed in a [**Xubuntu**](https://xubuntu.org/) PC. This installation process mentioned here was tested on a computer running Xubuntu 16.04 operating system. Before we can install the library, we need root permission throughout the installation and a few dependencies libraries pre-installed. Once all the libraries are set, we can install and use `pslab-python` library.
 
-### :scroll: Table of Content
-[:blue_book: Dependencies and Pre-setup](#blue_book-dependencies-and-pre-setup)
-[](#book-install-and-configure-python-3)
-[](#-check-for-installed-python-versions)
-[]()
-[]()
-[]()
+### :scroll: Table of Contents
+* [:blue_book: Dependencies and Pre-setup](#blue_book-dependencies-and-pre-setup)
+* [:book: Install and configure Python 3](#book-install-and-configure-python-3)
+* [>>> Check for installed python versions](#-check-for-installed-python-versions)
+* [>>> Install Python 3](#-install-python-3)
+* [>>> Configure Python path](#-configure-python-path)
+* [:book: Install Pip](#book-install-pip)
+* [>>> Install Pip from apt package manager](#-install-pip-from-apt-package-manager)
+* [:book: Install NumPy](#book-install-numpy)
+* [>>> Install NumPy from python package manager (pip)](#-install-numpy-from-python-package-manager-pip)
+* [:book: Install PySerial](#book-install-pyserial)
+* [>>> Install PySerial from python package manager (pip)](#-install-pyserial-from-python-package-manager-pip)
+* [:book: Install SetupTools](#book-install-setuptools)
+* [>>> Install SetupTools from python package manager (pip)](#-install-setuptools-from-python-package-manager-pip)
+* [:blue_book: Install PSLab Python library](#blue_book-install-pslab-python-library)
+* [:book: Clone or Download pslab-python](#book-clone-or-download-pslab-python)
+* [>>> Clone from main repository](#-clone-from-main-repository)
+* [>>> Download from main repository](#-download-from-main-repository)
+* [:book: Install pslab-python from source](#book-install-pslab-python-from-source)
 
 ### :blue_book: Dependencies and Pre-setup
 This library is based on newer Python versions. It might or might not work with Python 2 versions. The library interacts with a Pocket Science Lab device over a USB port. It does a lot of scientific calculations to get the results out. These features require following libraries and systems pre-installed and configured to function properly.
@@ -232,6 +244,7 @@ $ sudo make install
 ```
 This will perform the installation and will output a result similar to:
 ```shell
+...
 byte-compiling /usr/local/lib/python3.5/dist-packages/PSL/sensorlist.py to sensorlist.cpython-35.pyc
 byte-compiling /usr/local/lib/python3.5/dist-packages/PSL/sciencelab.py to sciencelab.cpython-35.pyc
 byte-compiling /usr/local/lib/python3.5/dist-packages/PSL/analyticsClass.py to analyticsClass.cpython-35.pyc
