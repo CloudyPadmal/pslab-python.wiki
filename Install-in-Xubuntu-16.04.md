@@ -24,6 +24,8 @@
     * [>>> Clone from main repository](#-clone-from-main-repository)
     * [>>> Download from main repository](#-download-from-main-repository)
   * [:book: Install pslab-python from source](#book-install-pslab-python-from-source)
+    * [>>> Full clean up](#-full-clean-up)
+    * [>>> Normal installation](#-normal-installation)
 * [:blue_book: Validate installation and Debug](#blue_book-validate-installation-and-debug)
   * [:book: Verify pslab-python library](#book-verify-pslab-python-library)
   * [:book: Verify PSLab device connection with pslab-python library](#book-verify-pslab-device-connection-with-pslab-python-library)
@@ -235,7 +237,19 @@ If a user chose not to clone, but to download a release instead, do so by downlo
 * :clipboard: [Version 1.0.0](https://github.com/fossasia/pslab-python/archive/v1.0.0.zip)
 
 #### :book: Install **pslab-python** from source
-PSLab Python library uses a makefile to install the library in correct location. Run the following commands in sequence to complete the installation.
+PSLab Python library uses a makefile to install the library in correct location.
+
+##### >>> Full clean up
+If there are any corrupted PSLab library instances installed previously, run the following command in a terminal:
+```shell
+$ make fullclean
+```
+It will throw many errors saying it cannot delete files if there are any. Because we are using a string matcher to find old components, go through the list to see if there are all inside a python folder. If you're certain that there are no other system files in it, execute the following command.
+```
+$ sudo make fullclean
+```
+##### >>> Normal installation
+Now run the following commands in sequence to complete the installation.
 
 ```shell
 $ sudo make clean
