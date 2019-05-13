@@ -244,7 +244,19 @@ If there are any corrupted PSLab library instances installed previously, run the
 ```shell
 $ make fullclean
 ```
-It will throw many errors saying it cannot delete files if there are any. Because we are using a string matcher to find old components, go through the list to see if there are all inside a python folder. If you're certain that there are no other system files in it, execute the following command.
+It will throw many errors saying it cannot delete files if there are any. Because we are using a string matcher to find old components, go through the list to see if there are all **inside a python folder**. 
+```
+...
+rm: cannot remove '/usr/lib/python3/dist-packages/PSL_Apps/templates/__pycache__/graph_and_sheet.cpython-35.pyc': Permission denied
+rm: cannot remove '/usr/lib/python3/dist-packages/PSL_Apps/templates/__pycache__/template_graph.cpython-35.pyc': Permission denied
+rm: cannot remove '/usr/lib/python3/dist-packages/PSL_Apps/templates/__pycache__/ui_simpleTemplate.cpython-35.pyc': Permission denied
+rm: cannot remove '/usr/lib/python2.7/dist-packages/PSL/SENSORS/BH1750.pyc': Permission denied
+rm: cannot remove '/usr/lib/python2.7/dist-packages/PSL/packet_handler.pyc': Permission denied
+rm: cannot remove '/usr/lib/python2.7/dist-packages/PSL/commands_proto.py': Permission denied
+rm: cannot remove '/usr/lib/python2.7/dist-packages/PSL/sciencelab.py': Permission denied
+...
+```
+If you're certain that there are no other system files in it, execute the following command.
 ```
 $ sudo make fullclean
 ```
@@ -311,7 +323,7 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 ModuleNotFoundError: No module named 'PSL'
 ```
-that means the library did not install successfully or it did not install into the Python version using. Try double checking the Python versions and reinstall the pslab-python library following the instructions given in "[Install Pslab Python Library](#blue_book-install-pslab-python-library)"
+that means the library did not install successfully or it did not install into the Python version using. Try double checking the Python versions and reinstall the pslab-python library following the instructions given in "[Install PSLab Python Library](#blue_book-install-pslab-python-library)"
 
 #### :book: Verify PSLab device connection with pslab-python library
 This step requires a PSLab device. Try connecting your PSLab device with a USB cable and run the following Python statements in a Python console.
