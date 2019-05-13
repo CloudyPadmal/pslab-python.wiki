@@ -3,25 +3,31 @@
 ## :books: PSLab Python library in Xubuntu
 **pslab-python** library can be installed in a [**Xubuntu**](https://xubuntu.org/) PC. This installation process mentioned here was tested on a computer running Xubuntu 16.04 operating system. Before we can install the library, we need root permission throughout the installation and a few dependencies libraries pre-installed. Once all the libraries are set, we can install and use `pslab-python` library.
 
+***
+
 ### :scroll: Table of Contents
 * [:blue_book: Dependencies and Pre-setup](#blue_book-dependencies-and-pre-setup)
-* [:book: Install and configure Python 3](#book-install-and-configure-python-3)
-* [>>> Check for installed python versions](#-check-for-installed-python-versions)
-* [>>> Install Python 3](#-install-python-3)
-* [>>> Configure Python path](#-configure-python-path)
-* [:book: Install Pip](#book-install-pip)
-* [>>> Install Pip from apt package manager](#-install-pip-from-apt-package-manager)
-* [:book: Install NumPy](#book-install-numpy)
-* [>>> Install NumPy from python package manager (pip)](#-install-numpy-from-python-package-manager-pip)
-* [:book: Install PySerial](#book-install-pyserial)
-* [>>> Install PySerial from python package manager (pip)](#-install-pyserial-from-python-package-manager-pip)
-* [:book: Install SetupTools](#book-install-setuptools)
-* [>>> Install SetupTools from python package manager (pip)](#-install-setuptools-from-python-package-manager-pip)
+  * [:book: Install and configure Python 3](#book-install-and-configure-python-3)
+    * [>>> Check for installed python versions](#-check-for-installed-python-versions)
+    * [>>> Install Python 3](#-install-python-3)
+    * [>>> Configure Python path](#-configure-python-path)
+  * [:book: Install Pip](#book-install-pip)
+    * [>>> Install Pip from apt package manager](#-install-pip-from-apt-package-manager)
+  * [:book: Install NumPy](#book-install-numpy)
+    * [>>> Install NumPy from python package manager (pip)](#-install-numpy-from-python-package-manager-pip)
+  * [:book: Install PySerial](#book-install-pyserial)
+    * [>>> Install PySerial from python package manager (pip)](#-install-pyserial-from-python-package-manager-pip)
+  * [:book: Install SetupTools](#book-install-setuptools)
+    * [>>> Install SetupTools from python package manager (pip)](#-install-setuptools-from-python-package-manager-pip)
 * [:blue_book: Install PSLab Python library](#blue_book-install-pslab-python-library)
-* [:book: Clone or Download pslab-python](#book-clone-or-download-pslab-python)
-* [>>> Clone from main repository](#-clone-from-main-repository)
-* [>>> Download from main repository](#-download-from-main-repository)
-* [:book: Install pslab-python from source](#book-install-pslab-python-from-source)
+  * [:book: Clone or Download pslab-python](#book-clone-or-download-pslab-python)
+    * [>>> Clone from main repository](#-clone-from-main-repository)
+    * [>>> Download from main repository](#-download-from-main-repository)
+  * [:book: Install pslab-python from source](#book-install-pslab-python-from-source)
+* [:blue_book: Validate installation and Debug](#blue_book-validate-installation-and-debug)
+  * [:book: Verify pslab-python library](#book-verify-pslab-python-library)
+  * [:book: Verify PSLab device connection with pslab-python library](#book-verify-pslab-device-connection-with-pslab-python-library)
+***
 
 ### :blue_book: Dependencies and Pre-setup
 This library is based on newer Python versions. It might or might not work with Python 2 versions. The library interacts with a Pocket Science Lab device over a USB port. It does a lot of scientific calculations to get the results out. These features require following libraries and systems pre-installed and configured to function properly.
@@ -266,3 +272,47 @@ mkdir -p /lib/udev/rules.d
 install -m 644 99-pslab.rules /lib/udev/rules.d/99-pslab
 ```
 If you encounter any errors, please double check if all the dependencies are installed and the versions are matched. If the problem is still persisting, please drop us a message in [pslab-gitter](https://gitter.im/fossasia/pslab) or [pslab-google-group](https://groups.google.com/forum/#!forum/pslab-fossasia)
+
+### :blue_book: Validate installation and Debug
+It should be noted that we have installed this library to work with a specific Python version. In order to run and test the library, we should use the same Python version. This can be verified by following steps.
+
+#### :book: Verify pslab-python library
+The availability of this library can be verified by trying to import it in a Python script. We can do that by opening a Python terminal and executing an import statement.
+
+Type the following command in a terminal window to open up the correct Python version:
+```shell
+$ python
+```
+This will open up a Python console and the version will be displayed at top. Double check if this was the version we installed pslab-python library to.
+Type the following Python statement and verify no error is thrown.
+```
+Python 3.7.1 (default, Oct 22 2018, 11:21:55) 
+[GCC 8.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from PSL import sciencelab
+```
+If the prompt moved to next line without throwing any error, that means the library is set and ready to use. But if the output is similar to:
+```
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'PSL'
+```
+that means the library did not install successfully or it did not install into the Python version using. Try double checking the Python versions and reinstall the pslab-python library following the instructions given in "[Install Pslab Python Library](#blue_book-install-pslab-python-library)"
+
+#### :book: Verify PSLab device connection with pslab-python library
+This step requires a PSLab device. Try connecting your PSLab device with a USB cable and run the following Python statements in a Python console.
+
+```python
+from PSL import sciencelab
+I = sciencelab.connect()
+print(I.get_capacitance())
+```
+If this program outputs a value similar to `9.1279170e-12`, that means the device connection is successful. If it outputs something similar to:
+```
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/usr/lib/python3/dist-packages/PSL/sciencelab.py", line 30, in connect
+    raise RuntimeError('Could Not Connect')
+RuntimeError: Could Not Connect
+```
+make sure that the device is connected and both the blue and green LEDs are lit.
