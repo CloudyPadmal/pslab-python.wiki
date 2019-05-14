@@ -1,7 +1,7 @@
 ![Xubuntu Logo](https://github.com/CloudyPadmal/pslab-python/blob/reformat-code/docs/images/wiki_images/xubuntu_logo.png)
 
 ## :books: PSLab Python library in Xubuntu
-**pslab-python** library can be installed in a [**Xubuntu**](https://xubuntu.org/) PC. This installation process mentioned here was tested on a computer running Xubuntu 18.04 operating system. Before we can install the library, we need root permission throughout the installation and a few dependencies libraries pre-installed. Once all the libraries are set, we can install and use `pslab-python` library.
+**pslab-python** library can be installed in a [**Xubuntu**](https://xubuntu.org/) PC. This installation process mentioned here was tested on a virtual machine running Xubuntu 18.04 operating system. Before we can install the library, we need root permission throughout the installation and a few dependencies libraries pre-installed. Once all the libraries are set, we can install and use `pslab-python` library.
 
 ***
 
@@ -10,7 +10,6 @@
   * [:book: Install and configure Python 3](#book-install-and-configure-python-3)
     * [>>> Check for installed python versions](#-check-for-installed-python-versions)
     * [>>> Install Python 3](#-install-python-3)
-    * [>>> Configure Python path](#-configure-python-path)
   * [:book: Install Pip](#book-install-pip)
     * [>>> Install Pip from apt package manager](#-install-pip-from-apt-package-manager)
   * [:book: Install NumPy](#book-install-numpy)
@@ -19,6 +18,10 @@
     * [>>> Install PySerial from python package manager (pip)](#-install-pyserial-from-python-package-manager-pip)
   * [:book: Install SetupTools](#book-install-setuptools)
     * [>>> Install SetupTools from python package manager (pip)](#-install-setuptools-from-python-package-manager-pip)
+  * [:book: Install Git](#book-install-git)
+    * [>>> Install Git from apt package manager](#-install-git-from-apt-package-manager)
+  * [:book: Install Make](#book-install-make)
+    * [>>> Install make from apt package manager](#-install-make-from-apt-package-manager)
 * [:blue_book: Install PSLab Python library](#blue_book-install-pslab-python-library)
   * [:book: Clone or Download pslab-python](#book-clone-or-download-pslab-python)
     * [>>> Clone from main repository](#-clone-from-main-repository)
@@ -40,6 +43,7 @@ This library is based on newer Python versions. It might or might not work with 
 4. **PySerial 3.4** or above [:pushpin:](#book-install-pyserial)
 5. **SetupTools 35.0.2** or above [:pushpin:](#book-install-setuptools)
 6. **Git 2.17.1** or above [:pushpin:](#book-install-git)
+7. **Make 4.1** or above [:pushpin:](#book-install-make)
 
 #### :book: Install and configure **Python 3**
 This step will guide you through setting up the correct Python version to run PSLab Python app
@@ -78,8 +82,8 @@ $ ./configure
 ```
 This could take a while setting up the installation. Once that is complete, execute the following set of commands in sequence to install Python 3.7.3
 ```shell
-$ sudo make
-$ sudo make install
+$ make
+$ make install
 ```
 If there comes an error saying command make not found, install it using:
 ```
@@ -118,7 +122,7 @@ If this throws an error similar to following with an error:
 pip is configured with locations that require TSL/SSL, however the ssl module in Python is not available.
 ...
 ```
-Try installing some packages to fix that issue and reinstall Python 3.7.3 following instructions provided in "[>>> Install Python 3](#-install-python-3)" and do not install pip3 separately but do only the upgrade part mentioned in "[>>> Install Pip from apt package manager](#-install-pip-from-apt-package-manager]";
+Try installing some packages to fix that issue and reinstall Python 3.7.3 following instructions provided in "[>>> Install Python 3](#-install-python-3)" and do not install pip3 separately but do only the upgrade part mentioned in "[>>> Install Pip from apt package manager](#-install-pip-from-apt-package-manager)";
 ```
 $ sudo apt-get install libssl-dev libncurses5-dev libsqlite3-dev libreadline-dev libtk8.5 libgdm-dev libdb4o-cil-dev libpcap-dev
 ```
@@ -194,6 +198,16 @@ This step will guide you through installing `Git` version controlling tool.
 Run the following command in terminal window to install `git` from apt package manager.
 ```shell
 $ sudo apt-get install git
+```
+#### :book: Install **Make**
+This step will guide you through installing `Make` build tool.
+
+***
+
+##### >>> Install Make from apt package manager
+Run the following command in terminal window to install `make` from apt package manager.
+```shell
+$ sudo apt-get install make
 ```
 
 That's all the dependencies required by PSLab Python library.
@@ -292,7 +306,7 @@ The availability of this library can be verified by trying to import it in a Pyt
 
 Type the following command in a terminal window to open up the correct Python version:
 ```shell
-$ sudo python3
+$ python3
 ```
 This will open up a Python console and the version will be displayed at top. Double check if this was the version we installed pslab-python library to.
 Type the following Python statement and verify no error is thrown.
