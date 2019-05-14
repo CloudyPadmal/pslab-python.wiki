@@ -239,26 +239,25 @@ If a user chose not to clone, but to download a release instead, do so by downlo
 PSLab Python library uses a makefile to install the library in correct location.
 
 ##### >>> Full clean up
-If there are any corrupted PSLab library instances installed previously, run the following command in a terminal:
+If you encounter any instances where there are any corrupted PSLab library instances installed previously causing errors when using the library, run the following command in a terminal:
 ```shell
-$ make fullclean
+$ make fullcleanup
 ```
-It will throw many errors saying it cannot delete files if there are any. Because we are using a string matcher to find old components, go through the list to see if there are all **inside a python folder**. 
+It will look for installed PSLab instances, both python library and desktop libraries and prompt you to verify if the files are fine to be deleted.
 ```
-...
-rm: cannot remove '/usr/lib/python3/dist-packages/PSL_Apps/templates/__pycache__/graph_and_sheet.cpython-35.pyc': Permission denied
-rm: cannot remove '/usr/lib/python3/dist-packages/PSL_Apps/templates/__pycache__/template_graph.cpython-35.pyc': Permission denied
-rm: cannot remove '/usr/lib/python3/dist-packages/PSL_Apps/templates/__pycache__/ui_simpleTemplate.cpython-35.pyc': Permission denied
-rm: cannot remove '/usr/lib/python2.7/dist-packages/PSL/SENSORS/BH1750.pyc': Permission denied
-rm: cannot remove '/usr/lib/python2.7/dist-packages/PSL/packet_handler.pyc': Permission denied
-rm: cannot remove '/usr/lib/python2.7/dist-packages/PSL/commands_proto.py': Permission denied
-rm: cannot remove '/usr/lib/python2.7/dist-packages/PSL/sciencelab.py': Permission denied
-...
+/usr/local/lib/python3.7/site-packages/PSL
+/usr/local/lib/python3.7/site-packages/PSL_Apps
+/usr/local/lib/python3.7/site-packages/PSL-1.1.0-py3.7.egg-info
+/usr/local/lib/python3.7/site-packages/PSL_Apps-1.1.0-py3.7.egg-info
+/usr/share/pslab/PSL_Resources
+/usr/share/pslab
+/opt/pslab-desktop
+/opt/pslab-python
+/usr/local/bin/Experiments
+Confirm if you want to remove all these files.. [Y/N]
 ```
-If you're certain that there are no other system files in it, execute the following command.
-```
-$ sudo make fullclean
-```
+If you're certain that there are no other system files in it, execute the following command. Go through the list of folders to double check and press <kbd>Y</kbd> to confirm.
+
 ##### >>> Normal installation
 Now run the following commands in sequence to complete the installation.
 
