@@ -140,7 +140,7 @@ If this throws an error similar to following with an error:
 pip is configured with locations that require TSL/SSL, however the ssl module in Python is not available.
 ...
 ```
-Try installing some packages to fix that issue and reinstall Python 3.7.3 following instructions provided in "[>>> Install Python 3](#-install-python-3)" and do not install pip3 separately but do only the upgrade part mentioned in "[>>> Install Pip from apt package manager](#-install-pip-from-apt-package-manager)";
+Try installing some packages to fix that issue and reinstall Python 3.7.3 following instructions provided in "[Install Python 3](#-install-python-3)" and do not install pip3 separately but do only the upgrade part mentioned in "[Install Pip from apt package manager](#-install-pip-from-apt-package-manager)";
 ```
 $ sudo apt-get install libssl-dev libncurses5-dev libsqlite3-dev libreadline-dev libtk8.5 libgdm-dev libdb4o-cil-dev libpcap-dev
 ```
