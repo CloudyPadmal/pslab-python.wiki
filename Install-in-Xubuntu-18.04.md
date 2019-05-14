@@ -39,6 +39,7 @@ This library is based on newer Python versions. It might or might not work with 
 3. **NumPy 1.16.3** or above [:pushpin:](#book-install-numpy)
 4. **PySerial 3.4** or above [:pushpin:](#book-install-pyserial)
 5. **SetupTools 35.0.2** or above [:pushpin:](#book-install-setuptools)
+6. **Git 2.17.1** or above [:pushpin:](#book-install-git)
 
 #### :book: Install and configure **Python 3**
 This step will guide you through setting up the correct Python version to run PSLab Python app
@@ -111,6 +112,17 @@ This would exit with a result similar to an ending like:
 ```shell
 Successfully installed pip-19.1.1
 ```
+If this throws an error similar to following with an error:
+```
+...
+pip is configured with locations that require TSL/SSL, however the ssl module in Python is not available.
+...
+```
+Try installing some packages to fix that issue and reinstall Python 3.7.3 following instructions provided in "[>>> Install Python 3](#-install-python-3)" and do not install pip3 separately but do only the upgrade part mentioned in "[>>> Install Pip from apt package manager](#-install-pip-from-apt-package-manager]";
+```
+$ sudo apt-get install libssl-dev libncurses5-dev libsqlite3-dev libreadline-dev libtk8.5 libgdm-dev libdb4o-cil-dev libpcap-dev
+```
+and reattempt the previous pip upgrade step.
 With that being completed, next step is to install other dependency libraries.
 
 #### :book: Install **NumPy**
@@ -173,6 +185,17 @@ If the version number is below `35.0.2`, upgrade the `SetupTools` library by run
 ```shell
 $ sudo python -m pip install setuptools --upgrade
 ```
+#### :book: Install **Git**
+This step will guide you through installing `Git` version controlling tool.
+
+***
+
+##### >>> Install Git from apt package manager
+Run the following command in terminal window to install `git` from apt package manager.
+```shell
+$ sudo apt-get install git
+```
+
 That's all the dependencies required by PSLab Python library.
 
 ### :blue_book: Install PSLab Python library
@@ -269,13 +292,13 @@ The availability of this library can be verified by trying to import it in a Pyt
 
 Type the following command in a terminal window to open up the correct Python version:
 ```shell
-$ python
+$ sudo python3
 ```
 This will open up a Python console and the version will be displayed at top. Double check if this was the version we installed pslab-python library to.
 Type the following Python statement and verify no error is thrown.
 ```
-Python 3.7.1 (default, Oct 22 2018, 11:21:55) 
-[GCC 8.2.0] on linux
+Python 3.7.3 (default, May 13 2019, 22:45:59) 
+[GCC 7.4.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>> from PSL import sciencelab
 ```
@@ -297,9 +320,11 @@ print(I.get_capacitance())
 ```
 If this program outputs a value similar to `9.1279170e-12`, that means the device connection is successful. If it outputs something similar to:
 ```
+Device not found. Programs already using : {'/dev/ttyACM0'}
+Err
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-  File "/usr/lib/python3/dist-packages/PSL/sciencelab.py", line 30, in connect
+  File "/usr/local/lib/python3.7/site-packages/PSL/sciencelab.py", line 26, in connect
     raise RuntimeError('Could Not Connect')
 RuntimeError: Could Not Connect
 ```
