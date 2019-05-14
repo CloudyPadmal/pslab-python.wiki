@@ -6,6 +6,8 @@
 ***
 
 ### :scroll: Table of Contents
+* [:blue_book: Quick Install using script](#blue_book-quick-install-using-script)
+  * [:book: Download the installer script](#book-download-the-installer-script)
 * [:blue_book: Dependencies and Pre-setup](#blue_book-dependencies-and-pre-setup)
   * [:book: Install and configure Python 3](#book-install-and-configure-python-3)
     * [>>> Check for installed python versions](#-check-for-installed-python-versions)
@@ -33,7 +35,23 @@
   * [:book: Verify pslab-python library](#book-verify-pslab-python-library)
   * [:book: Verify PSLab device connection with pslab-python library](#book-verify-pslab-device-connection-with-pslab-python-library)
 ***
+### :blue_book: Quick Install using script
+In order to make installation easier, we have prepared a script to download and install all dependencies and libraries automatically. In order to execute that, download the installation script and execute it following the instructions given below.
 
+#### :book: Download the installer script
+Open terminal window by pressing <kbd>CTRL</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> keys and navigate to a folder where you have full access. Download the script using following command:
+```
+$ wget https://raw.github.com/fossasia/pslab-desktop-apps/master/Installers/pslab-python-installer-xubuntu-1804.sh
+```
+Once the download is completed, make the installer script an executable.
+```
+chmod +x pslab-python-installer-xubuntu-1804.sh
+```
+Now execute the script using following command and observe the installation. You may be asked to enter root password to install libraries. In such cases, type your computer password and press <kbd>Enter</kbd>.
+```
+./pslab-python-installer-xubuntu-1804.sh
+```
+***
 ### :blue_book: Dependencies and Pre-setup
 This library is based on newer Python versions. It might or might not work with Python 2 versions. The library interacts with a Pocket Science Lab device over a USB port. It does a lot of scientific calculations to get the results out. These features require following libraries and systems pre-installed and configured to function properly.
 
@@ -212,6 +230,8 @@ $ sudo apt-get install make
 
 That's all the dependencies required by PSLab Python library.
 
+***
+
 ### :blue_book: Install PSLab Python library
 PSLab Python library is hosted in a GitHub repository. Link to the repository is https://github.com/fossasia/pslab-python. In this section, we will download the source code and install the library in system.
 
@@ -296,6 +316,8 @@ mkdir -p /lib/udev/rules.d
 install -m 644 99-pslab.rules /lib/udev/rules.d/99-pslab
 ```
 If you encounter any errors, please double check if all the dependencies are installed and the versions are matched. If the problem is still persisting, please drop us a message in [pslab-gitter](https://gitter.im/fossasia/pslab) or [pslab-google-group](https://groups.google.com/forum/#!forum/pslab-fossasia)
+
+***
 
 ### :blue_book: Validate installation and Debug
 It should be noted that we have installed this library to work with a specific Python version. In order to run and test the library, we should use the same Python version. This can be verified by following steps.
